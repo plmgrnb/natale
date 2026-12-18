@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>God Jul! — A Digital Gift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --midnight: #060b19;
+      --midnight-light: #0e1a36;
+      --cream: #f4eed9;
+      --gold: #d8c083;
+      --muted: #b0bdd6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--midnight);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ---------- PAGE 1: LANDING / GATE ---------- */
+    #gate {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at top, #17274d 0%, var(--midnight) 70%);
+      transition: opacity 0.6s ease;
+    }
+
+    /* Subtle abstract starfield */
+    #gate::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 15% 20%, rgba(244, 238, 217, 0.8), transparent),
+        radial-gradient(1px 1px at 32% 45%, rgba(244, 238, 217, 0.6), transparent),
+        radial-gradient(2px 2px at 78% 18%, rgba(216, 192, 131, 0.8), transparent),
+        radial-gradient(1.2px 1.2px at 65% 72%, rgba(244, 238, 217, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 88% 58%, rgba(244, 238, 217, 0.7), transparent),
+        radial-gradient(1px 1px at 12% 80%, rgba(216, 192, 131, 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 50% 12%, rgba(244, 238, 217, 0.7), transparent),
+        radial-gradient(1px 1px at 42% 85%, rgba(244, 238, 217, 0.5), transparent),
+        radial-gradient(1.8px 1.8px at 22% 60%, rgba(216, 192, 131, 0.6), transparent),
+        radial-gradient(1px 1px at 90% 88%, rgba(244, 238, 217, 0.6), transparent);
+      pointer-events: none;
+      animation: twinkle 6s infinite alternate ease-in-out;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.55; }
+      to { opacity: 1; }
+    }
+
+    .gate-card {
+      position: relative;
+      z-index: 1;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      line-height: 1.2;
+      color: var(--cream);
+      margin-bottom: 2.2rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.95rem 1.2rem;
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--cream);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(216, 192, 131, 0.35);
+      border-radius: 6px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    input[type="text"]::placeholder {
+      color: rgba(176, 189, 214, 0.55);
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    button {
+      padding: 0.95rem 1.5rem;
+      font-size: 0.85rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--midnight);
+      background: linear-gradient(135deg, var(--cream), var(--gold));
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    #error-msg {
+      min-height: 1.4rem;
+      font-size: 0.85rem;
+      color: #f09d9d;
+      margin-top: 0.2rem;
+    }
+
+    /* ---------- PAGE 2: REVEAL ---------- */
+    #reveal {
+      display: none;
+      opacity: 0;
+      min-height: 100vh;
+      background-color: var(--midnight);
+      transition: opacity 0.9s ease;
+    }
+
+    #reveal.visible {
+      display: block;
+    }
+
+    #reveal.fade-in {
+      opacity: 1;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      line-height: 0;
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 80vh;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    /* Seamless fade to midnight blue at the bottom of the poster */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(6, 11, 25, 0) 50%,
+        rgba(6, 11, 25, 0.75) 82%,
+        var(--midnight) 100%
+      );
+      pointer-events: none;
+    }
+
+    .details {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      margin: -3.5rem auto 0;
+      padding: 0 1.5rem 5rem;
+      text-align: center;
+    }
+
+    .greeting-echo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .details h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--cream);
+      margin-bottom: 1.8rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem 0;
+      border-top: 1px solid rgba(216, 192, 131, 0.25);
+      border-bottom: 1px solid rgba(216, 192, 131, 0.25);
+      margin-bottom: 2rem;
+    }
+
+    .info-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--cream);
+    }
+
+    .intermission-note {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: Italian Greeting Gate -->
+  <section id="gate">
+    <div class="gate-card">
+      <p class="eyebrow">God Jul &amp; Gott Nytt År</p>
+      <h1>Enter the Italian greeting on your card</h1>
+      <form id="greeting-form" autocomplete="off">
+        <input
+          type="text"
+          id="greeting-input"
+          placeholder="e.g. ..."
+          aria-label="Italian greeting"
+          required
+        />
+        <button type="submit">Reveal Your Gift</button>
+        <p id="error-msg" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PAGE 2: Opera Reveal -->
+  <section id="reveal">
+    <div class="hero">
+      <img
+        src="Trollflojten_1920x1080.jpg.webp"
+        alt="W. A. Mozart — Trollflöjten at Malmö Opera"
+      />
+    </div>
+
+    <div class="details">
+      <p class="greeting-echo" id="greeting-echo"></p>
+      <h2>W. A. Mozart’s <em>Trollflöjten</em></h2>
+
+      <div class="info-grid">
+        <div>
+          <p class="info-label">Date</p>
+          <p class="info-value">21 March</p>
+        </div>
+        <div>
+          <p class="info-label">Time</p>
+          <p class="info-value">16:00</p>
+        </div>
+        <div>
+          <p class="info-label">Venue</p>
+          <p class="info-value">Malmö Opera</p>
+        </div>
+      </div>
+
+      <p class="intermission-note">
+        We’ll be going together to experience Mozart’s classic opera—and there will be snacks and drinks waiting for us in the intermission!
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const allowedGreetings = {
+      "auguri di cuore": "Auguri di cuore!",
+      "buon natale": "Buon Natale!",
+      "buone feste": "Buone feste!"
+    };
+
+    const form = document.getElementById("greeting-form");
+    const input = document.getElementById("greeting-input");
+    const errorMsg = document.getElementById("error-msg");
+    const gate = document.getElementById("gate");
+    const reveal = document.getElementById("reveal");
+    const greetingEcho = document.getElementById("greeting-echo");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      // Normalize: lowercase, trim, collapse extra spaces, strip trailing punctuation
+      const cleaned = input.value
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, " ")
+        .replace(/[!.,?]+$/g, "");
+
+      if (allowedGreetings[cleaned]) {
+        errorMsg.textContent = "";
+        greetingEcho.textContent = allowedGreetings[cleaned];
+
+        gate.style.opacity = "0";
+        setTimeout(() => {
+          gate.style.display = "none";
+          reveal.classList.add("visible");
+          requestAnimationFrame(() => {
+            reveal.classList.add("fade-in");
+          });
+          window.scrollTo(0, 0);
+        }, 550);
+      } else {
+        errorMsg.textContent = "Hmm, that greeting doesn’t match—double-check your card and try again.";
+      }
+    });
+  </script>
+
+</body>
+</html>
